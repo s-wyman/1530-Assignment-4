@@ -1,5 +1,21 @@
 package edu.pitt.se;
 
-public class PatientDataStrategy {
-    // TODO: implement.
+public class PatientDataStrategy implements DataProcessingStrategy {
+
+    @Override
+    public String process(String input) {
+        // Patient processing
+        String result = input;
+
+        // Check record structure
+        if (!result.contains("Name") || !result.contains("Condition")) {
+            return "Invalid patient record.";
+        }
+
+        // Anonymize name (naive)
+        result = result.replaceAll("Name: [A-Za-z ]+", "Name: *****");
+
+        return "[PATIENT] " + result;
+    }
+
 }
